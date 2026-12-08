@@ -1,0 +1,12 @@
+{
+  "name": "ir-sweep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency Angelo Farina Exponential Sine Sweep (ESS) impulse response generator, FFT deconvolver, ISO 3382 Schroeder RT60 analyzer, ConvolverNode auditioner, and 24-bit WAV IR exporter (@tapetown-audio/ir-sweep) by Tapetown Studio.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test packages/core/test/ir-sweep.test.js",
+    "build": "node site/build.mjs",
+    "dev": "node site/build.mjs && python3 -m http.server 8794 --directory site/public"
+  }
+}

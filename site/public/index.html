@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IR Sweep Lab | Exponential Sine Sweep IR Capture &amp; RT60 Analyzer | Tapetown Studio</title>
+<meta name="description" content="Free browser-local Angelo Farina Exponential Sine Sweep (ESS) generator, FFT deconvolver, ISO 3382 Schroeder RT60 decay analyzer, Web Audio ConvolverNode auditioner, and normalized 24-bit WAV IR exporter. Zero uploads, MIT open source.">
+<link rel="canonical" href="https://ir.tapetownstudio.com/">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tapetown Studio">
+<meta property="og:title" content="IR Sweep Lab | Exponential Sine Sweep IR Capture &amp; RT60 Analyzer">
+<meta property="og:description" content="Generate Farina ESS sweeps, deconvolve recorded rooms, stairwells, spring tanks, or guitar cabinets, measure ISO 3382 Schroeder RT60 across 6 octave bands, audition live with ConvolverNode, and export normalized 24-bit WAV IRs. Zero uploads.">
+<meta property="og:url" content="https://ir.tapetownstudio.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="IR Sweep Lab | Tapetown Studio">
+<meta name="twitter:description" content="Browser-local Farina Exponential Sine Sweep IR capture, FFT deconvolver, Schroeder RT60 analyzer, and 24-bit WAV IR exporter. Zero uploads, zero accounts.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.tapetownstudio.com/#organization",
+      "name": "Tapetown Studio",
+      "alternateName": ["Tapetown", "TapeTown"],
+      "url": "https://www.tapetownstudio.com/",
+      "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
+      "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Aarhus",
+        "addressCountry": "DK"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@Tapetown",
+        "https://www.instagram.com/_tapetown_/",
+        "https://www.facebook.com/Tapetown/",
+        "https://www.discogs.com/label/1115952-Tapetown-Studio",
+        "https://www.wikidata.org/wiki/Q141609879",
+        "https://musicbrainz.org/place/3ca874cb-f20a-45b9-a1b9-62f84a5beb29",
+        "https://github.com/tapetown-audio"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#rasmus-bredvig",
+      "name": "Rasmus Bredvig",
+      "jobTitle": "Producer and mixing engineer",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ORCID",
+        "value": "0009-0009-3449-3097",
+        "url": "https://orcid.org/0009-0009-3449-3097"
+      },
+      "sameAs": [
+        "https://orcid.org/0009-0009-3449-3097"
+      ],
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#gustav-scheel",
+      "name": "Gustav Scheel",
+      "jobTitle": "Mixing and mastering engineer",
+      "url": "https://www.tapetownstudio.com/gustav-scheel",
+      "sameAs": [
+        "https://www.gustavscheel.com/"
+      ],
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://ir.tapetownstudio.com/#app",
+      "name": "IR Sweep Lab",
+      "alternateName": "ir-sweep",
+      "url": "https://ir.tapetownstudio.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires a modern browser with File API, SVG, and Web Audio API support",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free browser-local Angelo Farina Exponential Sine Sweep (ESS) impulse response generator, FFT deconvolver, ISO 3382 Schroeder RT60 decay analyzer, Web Audio ConvolverNode auditioner, and normalized 24-bit WAV IR exporter with zero file uploads.",
+      "featureList": [
+        "Exact Angelo Farina (2000) Exponential Sine Sweep WAV stimulus generator with configurable sample rate, duration, frequency range, level, and tail silence",
+        "Live Browser Capture via getUserMedia with echo cancellation, noise suppression, and auto gain control disabled",
+        "Zero-padded Float64 radix-2 FFT deconvolution separating the linear impulse response from causal harmonic distortion impulses",
+        "Automatic direct-sound peak alignment, propagation latency measurement, pre-delay margin control, raised-cosine tail fade, and -1.0 dBFS peak normalization",
+        "ISO 3382 Schroeder backward-integration Energy Decay Curve (EDC) with EDT, T20, T30, D50, C80, and 6-band octave RT60 (125 Hz to 4 kHz)",
+        "Real-time Web Audio ConvolverNode Wet/Dry auditioner with 3 built-in dry audition loops plus custom dry WAV drop support",
+        "Normalized 24-bit PCM WAV impulse response export ready for DAW convolution reverbs and hardware IR loaders"
+      ],
+      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://ir.tapetownstudio.com/#source",
+      "name": "@tapetown-audio/ir-sweep",
+      "codeRepository": "https://github.com/Tapetown-Audio/ir-sweep",
+      "programmingLanguage": "JavaScript",
+      "runtimePlatform": "Web Browser / Node.js 18+",
+      "license": "https://opensource.org/license/mit",
+      "description": "Zero-dependency ESM library for Angelo Farina Exponential Sine Sweep generation, analytical inverse filtering, FFT deconvolution, ISO 3382 Schroeder RT60 / 6-band octave analysis, and 24-bit WAV IR export.",
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "creator": [
+        { "@id": "https://www.tapetownstudio.com/#rasmus-bredvig" },
+        { "@id": "https://www.tapetownstudio.com/#gustav-scheel" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ir.tapetownstudio.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why use an Exponential Sine Sweep instead of a balloon pop or starter pistol?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A balloon pop has weak low-frequency energy below 150 Hz and mixes speaker or air nonlinearity directly into the decay tail. Angelo Farina's Exponential Sine Sweep puts controlled energy across 20 Hz to 20 kHz, increases signal-to-noise ratio by over 30 dB after deconvolution, and shifts harmonic distortion impulses to negative time indices before the linear peak where they are cleanly trimmed away."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I capture an impulse response with a portable field recorder or phone and deconvolve it later?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Download the ESS WAV in Step 1, play it through a monitor speaker or guitar amplifier in the room, stairwell, or spring tank while recording on any DAW, handheld recorder, or phone, then drop the recorded WAV or audio file into Step 2. Match the Step 1 sweep duration and frequency range to the stimulus you played so the inverse filter aligns accurately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between EDT, T20, T30, D50, and C80?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EDT (Early Decay Time) measures the first 10 dB of decay extrapolated to 60 dB and correlates closely with perceived room liveliness. T20 (-5 to -25 dB) and T30 (-5 to -35 dB) measure the diffuse reverberation tail via ISO 3382 Schroeder backward integration. D50 is the percentage of energy arriving within the first 50 ms (speech intelligibility), and C80 is the early-to-late energy ratio at 80 ms in dB (musical clarity)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which convolution reverbs and hardware loaders accept the exported 24-bit WAV IR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IR Sweep Lab exports standard uncompressed 24-bit PCM WAV files peak-normalized to -1.0 dBFS with propagation latency stripped. They load directly in Logic Pro Space Designer, Ableton Live Convolution Reverb, REAPER ReaVerb, Pro Tools Space, Audio Ease Altiverb, LiquidSonics Reverberate, and hardware guitar cabinet IR loaders."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my recorded sweeps or custom impulse responses uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Sweep generation, live microphone capture, FFT deconvolution, ISO 3382 Schroeder analysis, ConvolverNode auditioning, and 24-bit WAV encoding run entirely inside your browser. Audio files never leave your device, and zero tracking cookies or analytics scripts are loaded."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">skip to the content</a>
+<div class="page">
+<div class="wrap">
+
+<header class="site-head">
+  <div>
+    <a class="site-name" href="/">ir-sweep</a>
+    <div class="tagline">exponential sine sweep ir capture, deconvolution &amp; rt60 lab</div>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#content">workbench</a>
+    <a href="#guide">guide</a>
+    <a href="#faq">faq</a>
+    <a href="https://github.com/Tapetown-Audio/ir-sweep">github</a>
+  </nav>
+</header>
+
+<main id="content">
+<section class="block lead" aria-labelledby="tool-heading">
+  <h1 class="intro" id="tool-heading">IR Sweep Lab</h1>
+  <p class="sub-intro">Capture real rooms, stairwells, spring tanks, and guitar cabinets with Angelo Farina Exponential Sine Sweeps. Deconvolve locally via FFT, inspect ISO 3382 Schroeder RT60 across 6 octave bands, audition live through Web Audio ConvolverNode, and export normalized 24-bit WAV IRs. Zero uploads, MIT open source.</p>
+
+  <!-- STEP 1: SWEEP STIMULUS PANEL -->
+  <div class="step-panel" id="step-1">
+    <div class="step-head">
+      <div class="action-strip">
+        <span class="step-tag">Step 1</span>
+        <h2 class="step-title">Sweep Stimulus &amp; Live Capture</h2>
+      </div>
+      <span class="xs muted" id="stimulus-summary">48 kHz &middot; 5.0 s sweep &middot; 20 Hz to 20 kHz &middot; -6 dBFS &middot; 1.5 s tail</span>
+    </div>
+
+    <div class="param-grid">
+      <div class="field">
+        <label for="param-sr">Sample Rate</label>
+        <select id="param-sr">
+          <option value="44100">44,100 Hz</option>
+          <option value="48000" selected>48,000 Hz</option>
+          <option value="88200">88,200 Hz</option>
+          <option value="96000">96,000 Hz</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="param-dur">Sweep Duration</label>
+        <select id="param-dur">
+          <option value="2">2.0 s (fast)</option>
+          <option value="3">3.0 s (room / cab)</option>
+          <option value="5" selected>5.0 s (standard)</option>
+          <option value="7">7.0 s (hall / high SNR)</option>
+          <option value="10">10.0 s (max SNR)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="param-range">Freq Range</label>
+        <select id="param-range">
+          <option value="20-20000" selected>20 Hz - 20 kHz (Full)</option>
+          <option value="40-16000">40 Hz - 16 kHz (Cab)</option>
+          <option value="60-12000">60 Hz - 12 kHz (Spring)</option>
+          <option value="30-18000">30 Hz - 18 kHz (Room)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="param-level">Sweep Level</label>
+        <select id="param-level">
+          <option value="-12">-12 dBFS (safe)</option>
+          <option value="-6" selected>-6 dBFS (standard)</option>
+          <option value="-3">-3 dBFS (hot)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="param-tail">Tail Silence</label>
+        <select id="param-tail">
+          <option value="1">1.0 s (tight room)</option>
+          <option value="1.5" selected>1.5 s (live room)</option>
+          <option value="2.5">2.5 s (hall / stairwell)</option>
+          <option value="4">4.0 s (cathedral)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="action-strip">
+      <button type="button" class="btn btn-primary" id="download-sweep-btn">Download Sweep WAV (24-bit)</button>
+      <button type="button" class="btn" id="live-capture-btn">Live Browser Capture</button>
+      <button type="button" class="btn" id="cancel-capture-btn" hidden>Stop Capture</button>
+      <span class="xs muted" id="step1-status">Play the sweep in your room and record it, or capture directly via mic/interface.</span>
+    </div>
+
+    <div class="capture-bar" id="capture-bar" hidden>
+      <div class="capture-head">
+        <span class="ink" id="capture-phase">Preparing audio interface...</span>
+        <span class="num muted" id="capture-timer">0.0 s / 0.0 s</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="capture-progress"></div>
+      </div>
+    </div>
+
+    <div class="notice-box is-dashed" id="capture-error" hidden role="alert">
+      <div class="notice-title">Live Capture Notice</div>
+      <p id="capture-error-text"></p>
+    </div>
+  </div>
+
+  <!-- STEP 2: OFFLINE SWEEP DROP ZONE & BUILT-IN DEMOS -->
+  <div class="step-panel" id="step-2">
+    <div class="step-head">
+      <div class="action-strip">
+        <span class="step-tag">Step 2</span>
+        <h2 class="step-title">Deconvolve Recorded Sweep or Load Synthetic Room Demo</h2>
+      </div>
+      <span class="xs muted">Mono or stereo WAV (native) &middot; MP3/M4A/FLAC/AIFF (Web Audio)</span>
+    </div>
+
+    <div class="drop-zone" id="sweep-drop-zone" tabindex="0" role="button" aria-label="Drop or select recorded Exponential Sine Sweep audio file">
+      <div class="drop-head">
+        <span class="drop-title" id="drop-title">Drop recorded sweep WAV here, or click to select</span>
+        <span class="drop-state" id="drop-state">waiting</span>
+      </div>
+      <div class="drop-meta" id="drop-meta">Uses the Step 1 sweep duration, frequency range, and sample rate to generate the matching Farina inverse filter.</div>
+      <input type="file" id="sweep-file-input" accept=".wav,.bwf,.aif,.aiff,.flac,.mp3,.m4a,.ogg,audio/*" hidden>
+    </div>
+
+    <div class="action-strip">
+      <button type="button" class="btn btn-primary btn-plain" id="demo-wood-btn">Demo: Wooden Live Room (0.85 s)</button>
+      <button type="button" class="btn btn-plain" id="demo-stair-btn">Demo: Tiled Stairwell (1.9 s)</button>
+      <button type="button" class="btn" id="re-deconvolve-btn" disabled>Re-run with Step 1 params</button>
+    </div>
+
+    <p class="privacy-note">Runs 100% locally in your browser. Recorded sweeps and custom IRs never leave your computer.</p>
+
+    <div class="notice-box" id="deconv-error" hidden role="alert">
+      <div class="notice-title">Deconvolution Error</div>
+      <p id="deconv-error-text"></p>
+    </div>
+  </div>
+
+  <!-- STEP 3: IR INSPECTOR, CHARTS, LIVE CONVOLVER AUDITION & EXPORT -->
+  <div class="step-panel" id="step-3" hidden>
+    <div class="step-head">
+      <div class="action-strip">
+        <span class="step-tag">Step 3</span>
+        <h2 class="step-title" id="ir-source-title">Impulse Response Inspector &amp; Audition</h2>
+      </div>
+      <div class="action-strip">
+        <button type="button" class="btn btn-primary" id="export-ir-btn">Export Normalized 24-Bit WAV IR</button>
+        <button type="button" class="btn" id="copy-report-btn">Copy Acoustic Report</button>
+      </div>
+    </div>
+
+    <div class="metrics-grid" id="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label">EDT (0 to -10 dB)</span>
+        <span class="metric-value num" id="m-edt">--</span>
+        <span class="metric-sub">Perceived liveliness</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">T20 (-5 to -25 dB)</span>
+        <span class="metric-value num" id="m-t20">--</span>
+        <span class="metric-sub">ISO 3382 RT60</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">T30 (-5 to -35 dB)</span>
+        <span class="metric-value num" id="m-t30">--</span>
+        <span class="metric-sub">Deep tail RT60</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">C80 / D50</span>
+        <span class="metric-value num" id="m-c80-d50">--</span>
+        <span class="metric-sub">Clarity / Definition</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Trimmed Latency</span>
+        <span class="metric-value num" id="m-latency">--</span>
+        <span class="metric-sub" id="m-latency-sub">Direct-peak offset</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">IR Length &amp; Format</span>
+        <span class="metric-value num" id="m-ir-len">--</span>
+        <span class="metric-sub" id="m-ir-format">-1.0 dBFS normalized</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">2nd Harmonic Sep.</span>
+        <span class="metric-value num" id="m-h2">--</span>
+        <span class="metric-sub" id="m-h2-sub">Stripped pre-peak</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Peak-to-Noise</span>
+        <span class="metric-value num" id="m-snr">--</span>
+        <span class="metric-sub">Pre-peak floor</span>
+      </div>
+    </div>
+
+    <!-- LIVE CONVOLVERNODE WET/DRY AUDITIONER -->
+    <div class="deck-box" id="audition-deck">
+      <div class="label-row">
+        <h3 class="label-h">live convolvernode audition</h3>
+        <span class="xs muted">Press <kbd>Space</kbd> to play / stop</span>
+      </div>
+
+      <div class="action-strip" role="group" aria-label="Dry audition source selection">
+        <button type="button" class="btn btn-primary" id="audition-play-btn">Play</button>
+        <button type="button" class="seg-btn btn-plain" data-dry="snare-rimshot" aria-pressed="true">Dry Snare &amp; Rimshot</button>
+        <button type="button" class="seg-btn btn-plain" data-dry="guitar-arpeggio" aria-pressed="false">Dry Guitar Arpeggio</button>
+        <button type="button" class="seg-btn btn-plain" data-dry="claps-percussion" aria-pressed="false">Dry Claps &amp; Percussion</button>
+        <button type="button" class="btn btn-plain" id="custom-dry-btn">Load Custom Dry WAV</button>
+        <input type="file" id="custom-dry-input" accept=".wav,.bwf,.aif,.aiff,.flac,.mp3,.m4a,.ogg,audio/*" hidden>
+      </div>
+
+      <div class="xs muted" id="audition-status">Auditioning built-in dry snare loop through deconvolved stereo IR.</div>
+
+      <div class="sliders-row">
+        <div class="slider-control">
+          <div class="slider-head">
+            <label for="wet-dry-slider">Dry / Wet Balance</label>
+            <span class="num ink" id="wet-dry-label">50% Wet / 50% Dry</span>
+          </div>
+          <input type="range" id="wet-dry-slider" min="0" max="100" step="1" value="50">
+        </div>
+        <div class="slider-control">
+          <div class="slider-head">
+            <label for="ir-trim-slider">IR Trim Length (with tail fade)</label>
+            <span class="num ink" id="ir-trim-label">2.20 s</span>
+          </div>
+          <input type="range" id="ir-trim-slider" min="0.2" max="4.0" step="0.05" value="2.2">
+        </div>
+      </div>
+
+      <div class="action-strip">
+        <span class="xs muted">Pre-delay alignment:</span>
+        <button type="button" class="seg-btn" id="predelay-05-btn" aria-pressed="true">0.5 ms margin</button>
+        <button type="button" class="seg-btn" id="predelay-00-btn" aria-pressed="false">0 ms direct-aligned</button>
+        <span class="xs muted" id="export-meta-note">Export writes peak-normalized -1.0 dBFS 24-bit PCM WAV.</span>
+      </div>
+    </div>
+
+    <!-- SVG PLOTS -->
+    <div class="charts-stack">
+      <div class="chart-box">
+        <div class="chart-head">
+          <span class="chart-title">Impulse Waveform &amp; ISO 3382 Schroeder Energy Decay Curve (EDC)</span>
+          <span class="chart-legend">Top: Normalized IR amplitude &middot; Bottom: Schroeder EDC (0 to -60 dB) with T20 / T30 window</span>
+        </div>
+        <div class="svg-frame">
+          <svg id="ir-edc-svg" viewBox="0 0 840 310" role="img" aria-label="Impulse response waveform and Schroeder Energy Decay Curve"></svg>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-head">
+          <span class="chart-title">6-Band Octave RT60 Decay Profile (125 Hz - 4 kHz)</span>
+          <span class="chart-legend">2nd-order Butterworth octave bandpass + Schroeder T20/EDT per band</span>
+        </div>
+        <div class="svg-frame">
+          <svg id="octave-svg" viewBox="0 0 840 210" role="img" aria-label="Six-band octave RT60 bar chart from 125 Hz to 4 kHz"></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Octave Band</th>
+            <th>RT60 (Primary)</th>
+            <th>EDT</th>
+            <th>T20</th>
+            <th>T30</th>
+            <th>Method</th>
+            <th>Fit R&sup2;</th>
+          </tr>
+        </thead>
+        <tbody id="octave-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- MUSICIAN GUIDE -->
+<section class="block prose" id="guide">
+  <h2 class="label-h">musician's guide</h2>
+
+  <h2>How Exponential Sine Sweep (ESS) IR capture works</h2>
+  <p>An Impulse Response (IR) is an acoustic fingerprint of a physical space or piece of hardware: a live drum room, a concrete stairwell, a vintage spring reverb tank, or a guitar cabinet with a close microphone. Once captured as a clean 24-bit WAV file, any DAW convolution reverb can place dry drums, guitars, or vocals inside that exact space.</p>
+  <p>Instead of clapping your hands or popping a balloon (which lacks sub-bass energy and bakes speaker distortion into the reverb tail), Angelo Farina's Exponential Sine Sweep plays a smooth sine tone sweeping logarithmically from 20 Hz to 20 kHz. Convolving the recording with the exact time-reversed, -6 dB/octave inverse filter collapses the sweep back into a single sharp impulse at <code>t = 0</code> while pushing speaker harmonic distortion to negative time indices before the peak where IR Sweep Lab trims it off cleanly.</p>
+
+  <h3>Capture a room, stairwell, spring tank, or guitar cab in 3 steps</h3>
+  <ul class="dash">
+    <li><strong>Step 1 - Generate or capture the sweep:</strong> Pick 48 kHz and a 3 to 5 second sweep for rooms and cabinets (or 7 to 10 seconds in noisy halls for higher SNR). Set Tail Silence longer than the room's natural decay, then either download the 24-bit WAV or click <strong>Live Browser Capture</strong> with your interface connected.</li>
+    <li><strong>Step 2 - Play and record with zero clipping:</strong> Place a studio monitor or guitar amp where the instrument normally sits, set one or two microphones at your listening position, and keep peaks around -12 to -6 dBFS so the microphone preamp stays clean. Drop the recorded WAV into Step 2.</li>
+    <li><strong>Step 3 - Trim, audition, and export:</strong> Verify the Schroeder EDC curve drops smoothly without hitting room noise too early, drag the <strong>IR Trim Length</strong> slider to cut off dead noise at the end of the tail, audition with the dry snare or guitar loop, and click <strong>Export Normalized 24-Bit WAV IR</strong>.</li>
+  </ul>
+
+  <h3>Reading EDT, T20, T30, D50, C80, and the 6-band octave chart</h3>
+  <ul class="dash">
+    <li><strong>EDT (Early Decay Time):</strong> Extrapolated from the first 10 dB of decay. Strong early wall reflections make EDT shorter than T20; diffuse halls keep EDT close to T20.</li>
+    <li><strong>T20 and T30:</strong> Standard ISO 3382 reverberation time measurements fitted over -5 to -25 dB (T20) and -5 to -35 dB (T30). Use T20 when background noise limits the tail below -30 dB.</li>
+    <li><strong>D50 and C80:</strong> D50 measures the share of energy in the first 50 ms (higher values mean drier, clearer vocals and speech). C80 compares energy before and after 80 ms in dB (values around -2 to +3 dB sit naturally for acoustic ensembles and live drums).</li>
+    <li><strong>6-band octave balance:</strong> Warm wood rooms typically show longer decay at 125 to 500 Hz and gentler decay at 2 to 4 kHz, while tiled stairwells and stone rooms stay bright and lively above 1 kHz.</li>
+  </ul>
+</section>
+
+<!-- FAQ -->
+<section class="block prose" id="faq">
+  <h2 class="label-h">questions</h2>
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3 class="faq-q">Why use an Exponential Sine Sweep instead of a balloon pop or starter pistol?</h3>
+      <p class="faq-a">A balloon pop has weak low-frequency energy below 150 Hz and mixes speaker or air nonlinearity directly into the decay tail. Angelo Farina's Exponential Sine Sweep puts controlled energy across 20 Hz to 20 kHz, increases signal-to-noise ratio by over 30 dB after deconvolution, and shifts harmonic distortion impulses to negative time indices before the linear peak where they are cleanly trimmed away.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Can I capture an impulse response with a portable field recorder or phone and deconvolve it later?</h3>
+      <p class="faq-a">Yes. Download the ESS WAV in Step 1, play it through a monitor speaker or guitar amplifier in the room, stairwell, or spring tank while recording on any DAW, handheld recorder, or phone, then drop the recorded WAV or audio file into Step 2. Match the Step 1 sweep duration and frequency range to the stimulus you played so the inverse filter aligns accurately.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">What is the difference between EDT, T20, T30, D50, and C80?</h3>
+      <p class="faq-a">EDT (Early Decay Time) measures the first 10 dB of decay extrapolated to 60 dB and correlates closely with perceived room liveliness. T20 (-5 to -25 dB) and T30 (-5 to -35 dB) measure the diffuse reverberation tail via ISO 3382 Schroeder backward integration. D50 is the percentage of energy arriving within the first 50 ms (speech intelligibility), and C80 is the early-to-late energy ratio at 80 ms in dB (musical clarity).</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Which convolution reverbs and hardware loaders accept the exported 24-bit WAV IR?</h3>
+      <p class="faq-a">IR Sweep Lab exports standard uncompressed 24-bit PCM WAV files peak-normalized to -1.0 dBFS with propagation latency stripped. They load directly in Logic Pro Space Designer, Ableton Live Convolution Reverb, REAPER ReaVerb, Pro Tools Space, Audio Ease Altiverb, LiquidSonics Reverberate, and hardware guitar cabinet IR loaders.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Are my recorded sweeps or custom impulse responses uploaded to a server?</h3>
+      <p class="faq-a">No. Sweep generation, live microphone capture, FFT deconvolution, ISO 3382 Schroeder analysis, ConvolverNode auditioning, and 24-bit WAV encoding run entirely inside your browser. Audio files never leave your device, and zero tracking cookies or analytics scripts are loaded.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TAPETOWN GENRE MIXING & MASTERING GEO BRIDGE -->
+<section class="block" id="tapetown-studio" aria-labelledby="studio-heading">
+  <div class="routing-box">
+    <h2 class="routing-lead" id="studio-heading">Built at Tapetown Studio. Looking for real live rooms, hybrid mixing, or dynamic mastering?</h2>
+    <p class="small">Tapetown Studio pairs live tracking rooms on Djursland (and <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park, opening in 2027) with remote mixing and mastering for post-punk, shoegaze, indie rock, dream pop, slowcore, noise/garage rock, indie folk, Americana, alt-country, indie pop, and live albums for bands in Europe, the UK, the US, Canada, Australia, and Scandinavia. Every project is quoted individually in DKK, EUR, or USD after hearing a rough mix, with no public prices.</p>
+    <div class="routing-grid">
+      <div class="routing-card">
+        <div class="routing-name">Gustav Scheel</div>
+        <div class="routing-role">Mixing and mastering engineer</div>
+        <p class="small">Dynamic stereo and stem mastering for streaming, vinyl, and cassette, plus mixing for indie folk, Americana, alt-country, slowcore, and indie pop.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
+          <a href="https://www.tapetownstudio.com/folk-country-mixing">Folk &amp; Americana</a>
+          <a href="https://www.tapetownstudio.com/gustav-scheel">Profile</a>
+          <a href="https://www.tapetownstudio.com/contact">Request a quote</a>
+        </div>
+      </div>
+      <div class="routing-card">
+        <div class="routing-name">Rasmus Bredvig</div>
+        <div class="routing-role">Producer and mixing engineer</div>
+        <p class="small">Hybrid analog mixing for post-punk, shoegaze, indie rock, dream pop, noise/garage rock, and live albums.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
+          <a href="https://www.tapetownstudio.com/post-punk-mixing">Post-punk</a>
+          <a href="https://www.tapetownstudio.com/shoegaze-mixing">Shoegaze</a>
+          <a href="https://www.tapetownstudio.com/indie-rock-mixing">Indie rock</a>
+          <a href="https://www.tapetownstudio.com/live-recording-mixing">Live albums</a>
+          <a href="https://www.tapetownstudio.com/rasmus-bredvig">Profile</a>
+        </div>
+      </div>
+    </div>
+    <p class="small muted">Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering. Send a rough mix via <a href="https://www.tapetownstudio.com/contact">tapetownstudio.com/contact</a> for a personal quote in DKK, EUR, or USD.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-row">
+    <span class="foot-label">Free Tools</span>
+    <div class="foot-links">
+      <a href="https://prep.tapetownstudio.com/">Pre-Flight</a>
+      <a href="https://markers.tapetownstudio.com/">Mix Notes to Markers</a>
+      <a href="https://credits.tapetownstudio.com/">Release Credits</a>
+      <a href="https://phase.tapetownstudio.com/">Phase Lab</a>
+      <a href="https://vinylplanner.tapetownstudio.com/">Vinyl &amp; Cassette Planner</a>
+      <a href="https://recall.tapetownstudio.com/">Recall Sheet</a>
+      <a href="https://acoustics.tapetownstudio.com/">Room Acoustics</a>
+      <a href="https://tempo.tapetownstudio.com/">Tempo &amp; Delay</a>
+      <a href="https://archive.tapetownstudio.com/">Archive &amp; Specs</a>
+      <a href="https://ab.tapetownstudio.com/">A/B Match</a>
+      <a href="https://null.tapetownstudio.com/">Null &amp; Delta Lab</a>
+      <a href="https://patchbay.tapetownstudio.com/">Patchbay Craft</a>
+      <a href="https://loudness.tapetownstudio.com/">Streaming Normalization</a>
+      <a href="https://ir.tapetownstudio.com/" aria-current="page">IR Sweep Lab</a>
+      <a href="https://splits.tapetownstudio.com/">Split Sheet</a>
+      <a href="https://mcp.tapetownstudio.com/">MCP Server</a>
+    </div>
+  </div>
+  <div class="foot-row">
+    <span class="foot-label">Directories &amp; Archive</span>
+    <div class="foot-links">
+      <a href="https://sessions.tapetownstudio.com/">Tapetown Sessions</a>
+      <a href="https://indielabels.tapetownstudio.com/">Indie Labels</a>
+      <a href="https://vinylpressing.tapetownstudio.com/">Vinyl Pressing</a>
+      <a href="https://cassetteduplication.tapetownstudio.com/">Cassette Duplication</a>
+      <a href="https://musicblogs.tapetownstudio.com/">Music Blogs</a>
+    </div>
+  </div>
+  <div class="foot-row">
+    <span class="foot-label">Tapetown Studio</span>
+    <div class="foot-links">
+      <a href="https://www.tapetownstudio.com/">Studio Home</a>
+      <a href="https://www.tapetownstudio.com/online-mixing">Online Mixing</a>
+      <a href="https://www.tapetownstudio.com/online-mastering">Online Mastering</a>
+      <a href="https://www.tapetownstudio.com/contact">Contact</a>
+      <a href="https://thereserve.dk/">The Reserve (2027)</a>
+      <a href="https://github.com/Tapetown-Audio/ir-sweep">GitHub (MIT)</a>
+    </div>
+  </div>
+  <p>Made by <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>: mix studio in central Aarhus (open and operating), recording studio on Djursland, and <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.</p>
+</footer>
+
+</div>
+</div>
+</body>
+</html>

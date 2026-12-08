@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ir.tapetownstudio.com/sitemap.xml

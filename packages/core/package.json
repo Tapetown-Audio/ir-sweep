@@ -1,0 +1,55 @@
+{
+  "name": "@tapetown-audio/ir-sweep",
+  "version": "1.0.0",
+  "description": "Zero-dependency Angelo Farina Exponential Sine Sweep (ESS) generator, FFT deconvolver, ISO 3382 Schroeder RT60 / 6-band octave analyzer, and 24-bit WAV impulse response exporter.",
+  "author": {
+    "name": "Tapetown Studio (Rasmus Bredvig & Gustav Scheel)",
+    "url": "https://www.tapetownstudio.com/"
+  },
+  "contributors": [
+    {
+      "name": "Rasmus Bredvig",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig"
+    },
+    {
+      "name": "Gustav Scheel",
+      "url": "https://www.tapetownstudio.com/gustav-scheel"
+    }
+  ],
+  "homepage": "https://ir.tapetownstudio.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tapetown-Audio/ir-sweep.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/"
+  ],
+  "scripts": {
+    "test": "node --test test/ir-sweep.test.js"
+  },
+  "keywords": [
+    "audio",
+    "impulse-response",
+    "deconvolution",
+    "exponential-sine-sweep",
+    "farina",
+    "rt60",
+    "schroeder",
+    "iso-3382",
+    "acoustics",
+    "convolution-reverb",
+    "wav",
+    "web-audio"
+  ],
+  "license": "MIT"
+}
