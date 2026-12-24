@@ -1,5 +1,7 @@
 # ir-sweep (IR Sweep Lab)
 
+An impulse response is a recording of how a room, spring reverb or speaker cabinet answers a sound, and a convolution reverb can put any track through it. Use it at [ir.tapetownstudio.com](https://ir.tapetownstudio.com/).
+
 Zero-dependency Angelo Farina **Exponential Sine Sweep (ESS)** impulse response generator, FFT deconvolver, ISO 3382 Schroeder RT60 decay analyzer, Web Audio `ConvolverNode` auditioner, and normalized 24-bit WAV IR exporter (`@tapetown-audio/ir-sweep`).
 
 - **Live Workbench:** [ir.tapetownstudio.com](https://ir.tapetownstudio.com/)

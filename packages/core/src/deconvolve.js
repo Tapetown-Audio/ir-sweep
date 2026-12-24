@@ -116,7 +116,7 @@ export function trimAndCleanIr(fullAlignedChannels, sampleRate, options = {}) {
  * Deconvolves a mono or stereo recorded Exponential Sine Sweep using FFT linear convolution
  * with the exact analytical Farina inverse filter.
  *
- * Separates the linear room/cabinet/spring impulse response (at t >= 0) from causal
+ * Separates the linear room/cabinet/spring impulse response (at t >= 0) from pre-peak
  * harmonic distortion impulses (at t = -L * ln(k) < 0), auto-detects direct-sound peak
  * and system/propagation latency, trims pre-peak distortion cleanly, applies tail fade-out,
  * and peak-normalizes to -1.0 dBFS.
